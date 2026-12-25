@@ -41,8 +41,8 @@ export const config = {
   // exercisable in dev/test.
   resendApiKey: process.env.RESEND_API_KEY || '',
   emailFrom: process.env.EMAIL_FROM || 'Nuria AI <noreply@firstcreationmedia.com>',
-  // Blueprint requires a verified email before login (mirrors the monolith).
-  // Set BLUEPRINT_REQUIRE_VERIFICATION=false to bypass in local experiments.
+  // Kept for the /api/docs flag only: login no longer requires a verified
+  // email. Unverified accounts sign in and see a resend banner in the app.
   requireEmailVerification: process.env.BLUEPRINT_REQUIRE_VERIFICATION !== 'false',
   // Free tier allowance (projects per lifetime) — enforced from Phase 2 on by
   // projectLimit middleware; recorded here so the value lives in one place.

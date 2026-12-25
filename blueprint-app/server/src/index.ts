@@ -96,7 +96,7 @@ async function main() {
           { method: 'POST', path: '/api/auth/verify', body: '{ token }', description: 'Verify an email address' },
           { method: 'GET', path: '/api/auth/verify?token=…', description: 'Same as POST /verify (for links clicked in the inbox)' },
           { method: 'POST', path: '/api/auth/resend-verification', body: '{ email }', description: 'Resend the verification email (2-minute cooldown)' },
-          { method: 'POST', path: '/api/auth/login', body: '{ email, password }', description: 'Log in (requires a verified email)' },
+          { method: 'POST', path: '/api/auth/login', body: '{ email, password }', description: 'Log in (unverified accounts are allowed; the app shows a resend banner)' },
           { method: 'POST', path: '/api/auth/logout', description: 'Log out' },
           { method: 'GET', path: '/api/auth/me', description: 'Get the current user' },
           { method: 'POST', path: '/api/auth/forgot-password', body: '{ email }', description: 'Send a password-reset link' },

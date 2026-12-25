@@ -198,18 +198,8 @@ router.post('/login', (req: AuthenticatedRequest, res: Response): void => {
     return;
   }
 
-  // Check email verification
-  if (!user.verified) {
-    clearRateLimit(ip, email); // don't count verified-but-correct credentials as attacks
-    res.status(403).json({
-      error: 'Email not verified',
-      message: 'Please verify your email. Check your inbox.',
-      email: user.email,
-    });
-    return;
-  }
-
-  // Successful login — clear rate limit counters
+  // An unverified account can still sign in. The app shows a persistent
+  // banner with a resend action until the email is verified.
   clearRateLimit(ip, email);
 
   const token = jwt.sign(
@@ -229,6 +219,7 @@ router.post('/login', (req: AuthenticatedRequest, res: Response): void => {
     id: user.id,
     email: user.email,
     subscription_tier: user.subscription_tier,
+    verified: Boolean(user.verified),
   });
 });
 
@@ -325,14 +316,14 @@ router.post('/logout', (_req: AuthenticatedRequest, res: Response): void => {
 // ============================================================================
 router.get('/me', authenticate, (req: AuthenticatedRequest, res: Response): void => {
   const db = getDb();
-  const user = db.prepare('SELECT id, email, subscription_tier, created_at FROM users WHERE id = ?').get(req.user!.userId) as Omit<User, 'password_hash' | 'updated_at' | 'verified' | 'verification_token' | 'reset_token' | 'reset_token_expiry'> | undefined;
+  const user = db.prepare('SELECT id, email, subscription_tier, verified, created_at FROM users WHERE id = ?').get(req.user!.userId) as Omit<User, 'password_hash' | 'updated_at' | 'verification_token' | 'reset_token' | 'reset_token_expiry'> | undefined;
 
   if (!user) {
     res.status(404).json({ error: 'User not found' });
     return;
   }
 
-  res.json({ user: { id: user.id, email: user.email, subscription_tier: user.subscription_tier, created_at: user.created_at } });
+  res.json({ user: { id: user.id, email: user.email, subscription_tier: user.subscription_tier, verified: Boolean(user.verified), created_at: user.created_at } });
 });
 
 export default router;
