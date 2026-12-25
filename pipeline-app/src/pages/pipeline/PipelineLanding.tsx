@@ -162,15 +162,7 @@ export default function PipelineLanding() {
                 </div>
                 {plan.yearly && (
                   <p className="text-xs text-slate-400 mb-3">
-                    or{' '}
-                    {yearlyHref ? (
-                      <a href={yearlyHref} target="_blank" rel="noopener noreferrer" className="text-[#1A9EF2] font-medium underline hover:text-[#4551D3] transition-colors">
-                        {plan.yearly}
-                      </a>
-                    ) : (
-                      <span className="text-slate-500">{plan.yearly}</span>
-                    )}{' '}
-                    when billed annually
+                    or <span className="text-slate-500">{plan.yearly}</span> when billed annually
                   </p>
                 )}
                 {!plan.yearly && <div className="mb-4"></div>}
@@ -185,6 +177,16 @@ export default function PipelineLanding() {
                 >
                   {subscribeHref ? 'Subscribe' : plan.cta}
                 </a>
+                {yearlyHref && plan.yearly && (
+                  <a
+                    href={yearlyHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block w-full py-2 rounded-lg font-medium text-xs text-center text-[#1A9EF2] border border-[#C3E8FF] hover:border-[#1A9EF2] hover:text-[#4551D3] transition-all"
+                  >
+                    Pay Yearly ({plan.yearly})
+                  </a>
+                )}
                 {plan.tagline && (
                   <p className="mt-2 text-center text-xs text-slate-500">{plan.tagline}</p>
                 )}

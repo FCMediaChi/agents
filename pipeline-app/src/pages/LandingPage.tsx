@@ -143,20 +143,7 @@ export default function LandingPage() {
                   </div>
                   {plan.yearly && (
                     <p className="mb-3 text-xs text-slate-400">
-                      or{' '}
-                      {yearlyHref ? (
-                        <a
-                          href={yearlyHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-medium text-[#1A9EF2] underline transition-colors hover:text-[#4551D3]"
-                        >
-                          {plan.yearly}
-                        </a>
-                      ) : (
-                        <span className="text-slate-500">{plan.yearly}</span>
-                      )}{' '}
-                      when billed annually
+                      or <span className="text-slate-500">{plan.yearly}</span> when billed annually
                     </p>
                   )}
                   {!plan.yearly && <div className="mb-4"></div>}
@@ -176,6 +163,16 @@ export default function LandingPage() {
                   >
                     {subscribeHref ? 'Subscribe' : plan.cta}
                   </a>
+                  {yearlyHref && plan.yearly && (
+                    <a
+                      href={yearlyHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 block w-full rounded-lg border border-[#C3E8FF] py-2 text-center text-xs font-medium text-[#1A9EF2] transition-all hover:border-[#1A9EF2] hover:text-[#4551D3]"
+                    >
+                      Pay Yearly ({plan.yearly})
+                    </a>
+                  )}
                   {plan.tagline && (
                     <p className="mt-2 text-center text-xs text-slate-500">{plan.tagline}</p>
                   )}
