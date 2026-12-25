@@ -8,8 +8,10 @@ import {
   Compass,
   ShieldCheck,
   ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth';
+import { AUDIT_PLANS } from '../lib/pricing';
 
 const dimensions = [
   { icon: Accessibility, title: 'Accessibility', text: 'Catch issues that keep visitors — and assistive tech — from using your site.' },
@@ -35,6 +37,9 @@ export default function LandingPage() {
           <span className="text-sm font-semibold">Nuria AI<span className="ml-1.5 font-normal text-slate-400">· Nuria Website Audit</span></span>
         </div>
         <nav className="flex items-center gap-2">
+          <a href="#pricing" className="rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100">
+            Pricing
+          </a>
           {user ? (
             <Link to="/dashboard" className="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand/90">
               Go to dashboard
@@ -97,6 +102,74 @@ export default function LandingPage() {
                 <p className="mt-1 text-sm text-slate-600">{text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-12 text-center">
+            <h2 className="text-2xl font-semibold sm:text-3xl">Simple Pricing</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Start with a free homepage audit, upgrade when you need more
+            </p>
+          </div>
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {AUDIT_PLANS.map((plan) => {
+              // The free plan's href points at the in-page form on /audit; on
+              // this page there is no form, so it routes to the audit tool.
+              const freeHref = plan.href === '#audit-form' ? '/audit' : plan.href;
+              return (
+                <div
+                  key={plan.name}
+                  className={`relative flex flex-col rounded-2xl border-2 p-6 text-center ${
+                    plan.featured
+                      ? 'border-[#1A9EF2] bg-white shadow-lg shadow-[#1A9EF2]/10'
+                      : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  {plan.featured && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#1A9EF2] px-3 py-0.5 text-xs font-bold text-white">
+                      Most Popular
+                    </div>
+                  )}
+                  <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
+                  <div className="my-3 text-3xl font-extrabold text-slate-900">{plan.price}</div>
+                  <p className="mb-4 text-xs text-slate-500">{plan.desc}</p>
+                  <ul className="mb-6 flex-1 space-y-2 text-left text-xs text-slate-600">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex items-center gap-2">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-green-500" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={freeHref}
+                    target={freeHref.startsWith('http') ? '_blank' : undefined}
+                    rel={freeHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className={`block w-full rounded-xl py-2.5 text-sm font-bold transition-all ${
+                      plan.featured
+                        ? 'bg-[#1A9EF2] text-white hover:bg-[#4551D3]'
+                        : 'bg-slate-100 text-slate-800 hover:bg-slate-200'
+                    }`}
+                  >
+                    {plan.cta}
+                  </Link>
+                  {plan.secondaryCta && (
+                    <Link
+                      to={plan.secondaryHref ?? '#'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 block w-full rounded-lg border border-[#C3E8FF] py-2 text-xs font-medium text-[#1A9EF2] transition-all hover:border-[#1A9EF2] hover:text-[#4551D3]"
+                    >
+                      {plan.secondaryCta}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
