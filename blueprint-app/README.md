@@ -107,8 +107,8 @@ Email is the one external dependency this app has. Per the owner's decision (202
    cookie is set**.
 2. The user opens `/verify?token=…` → the SPA posts the token to `POST /api/auth/verify`
    (`GET /api/auth/verify?token=…` also works, for clicking straight from the inbox).
-3. `POST /api/auth/login` → `403` with `verification_required: true` until verified; on success sets
-   the `blueprint_token` cookie (7 days).
+3. `POST /api/auth/login` → signs in even if the email is unverified; on success sets the
+   `blueprint_token` cookie (7 days). Unverified accounts see a dismissable resend banner in the app.
 4. `POST /api/auth/forgot-password` → reset token (SHA-256 hashed at rest, 1-hour expiry, single use)
    emailed as `/reset-password?token=…`; `POST /api/auth/reset-password` consumes it.
 

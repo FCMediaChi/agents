@@ -308,18 +308,8 @@ router.post('/login', (req: AuthenticatedRequest, res: Response): void => {
     return;
   }
 
-  if (config.requireEmailVerification && !user.verified) {
-    // Correct credentials — don't count this as an attack.
-    clearRateLimit(ip, email);
-    res.status(403).json({
-      error: 'Email not verified',
-      message: 'Please verify your email address before logging in. Check your inbox.',
-      email: user.email,
-      verification_required: true,
-    });
-    return;
-  }
-
+  // An unverified account can still sign in. The app shows a persistent
+  // banner with a resend action until the email is verified.
   clearRateLimit(ip, email);
 
   const token = jwt.sign(

@@ -4,6 +4,7 @@ export interface User {
   id: string;
   email: string;
   subscription_tier: 'FREE' | 'PAID';
+  verified?: boolean;
 }
 
 export interface Project {
