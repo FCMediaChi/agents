@@ -44,7 +44,7 @@ export const TIERS: Tier[] = BLUEPRINT_PLANS.map((plan) => ({
   description: plan.tagline ?? plan.desc ?? '',
   features: plan.features.slice(0, 5),
   cta: {
-    label: plan.name === 'Free' ? 'Start free' : plan.name === 'Agency' ? 'Talk to us' : `Choose ${plan.name}`,
+    label: plan.name === 'Free' ? 'Start free' : plan.name === 'Agency' ? 'Talk to us' : 'Start Monthly',
     to: '/signup',
   },
   highlighted: plan.featured,
