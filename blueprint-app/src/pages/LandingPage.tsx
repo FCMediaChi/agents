@@ -20,14 +20,13 @@ const deliverableIcons = [Network, FileText, MessageSquareText, SquareDashedMous
  *
  *  - Free      → dashboard when signed in, /signup otherwise.
  *  - Agency    → mailto: (no self-serve checkout).
- *  - Stripe    → the hosted Payment Link with `?client_reference_id=<userId>`
- *                appended for a signed-in user; anonymous visitors go to
- *                /signup so the account (and its id) exists before paying.
+ *  - Stripe    → the hosted Payment Link, with `?client_reference_id=<userId>`
+ *                appended for a signed-in user (anonymous visitors go straight
+ *                to the Payment Link, as on the Audit and Pipeline pages).
  */
 function planCta(tier: Tier, userId?: string | null): { href: string; external: boolean } {
   if (tier.isFree) return { href: userId ? '/dashboard' : '/signup', external: false };
   if (tier.href?.startsWith('mailto:')) return { href: tier.href, external: true };
-  if (!userId) return { href: '/signup', external: false };
   const resolved = checkoutHref(tier.href, userId);
   return resolved ? { href: resolved, external: true } : { href: '/signup', external: false };
 }
@@ -140,16 +139,7 @@ export default function LandingPage() {
                   {tier.cadence && <span className="text-sm font-medium text-slate-500">{tier.cadence}</span>}
                 </p>
                 {tier.yearly && (
-                  <p className="text-xs font-medium text-slate-500">
-                    or{' '}
-                    {yearlyHref ? (
-                      <a href={yearlyHref} className="underline hover:text-brand-secondary">
-                        {tier.yearly}/year
-                      </a>
-                    ) : (
-                      <>{tier.yearly}/year</>
-                    )}
-                  </p>
+                  <p className="text-xs font-medium text-slate-500">or {tier.yearly}/year</p>
                 )}
                 <p className="mt-2 text-sm text-slate-600">{tier.description}</p>
                 <ul className="mt-4 flex-1 space-y-2 text-sm text-slate-600">
@@ -163,6 +153,8 @@ export default function LandingPage() {
                 {cta.external ? (
                   <a
                     href={cta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={`mt-6 inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold ${
                       tier.highlighted
                         ? 'bg-brand text-white hover:bg-brand/90'
@@ -182,6 +174,16 @@ export default function LandingPage() {
                   >
                     {tier.cta.label}
                   </Link>
+                )}
+                {yearlyHref && tier.yearly && (
+                  <a
+                    href={yearlyHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 block w-full rounded-lg border border-[#C3E8FF] py-2 text-center text-xs font-medium text-[#1A9EF2] transition-all hover:border-[#1A9EF2] hover:text-[#4551D3]"
+                  >
+                    Pay Yearly ({tier.yearly}/yr)
+                  </a>
                 )}
                 {tier.contactEmail && (
                   <p className="mt-2 text-center text-[11px] text-slate-500">{tier.contactEmail}</p>
